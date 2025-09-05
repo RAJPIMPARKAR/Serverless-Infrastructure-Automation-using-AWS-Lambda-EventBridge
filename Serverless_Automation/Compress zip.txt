@@ -1,0 +1,37 @@
+Compress-Archive -Path backup_ec2.py -DestinationPath backup_ec2.zip
+
+aws lambda create-function `
+  --function-name backup_ec2 `
+  --runtime python3.9 `
+  --role arn:aws:iam::<416472253394>:role/LambdaExecutionRole `
+  --handler backup_ec2.lambda_handler `
+  --zip-file fileb://backup_ec2.zip
+
+Compress-Archive -Path cleanup_snapshots.py -DestinationPath cleanup_snapshots.zip
+
+aws lambda create-function `
+  --function-name cleanup_snapshots `
+  --runtime python3.9 `
+  --role arn:aws:iam::<416472253394>:role/LambdaExecutionRole `
+  --handler cleanup_snapshots.lambda_handler `
+  --zip-file fileb://cleanup_snapshots.zip
+
+
+Compress-Archive -Path auto_tagging.py -DestinationPath auto_tagging.zip
+
+aws lambda create-function `
+  --function-name auto_tagging `
+  --runtime python3.9 `
+  --role arn:aws:iam::<416472253394>:role/LambdaExecutionRole `
+  --handler auto_tagging.lambda_handler `
+  --zip-file fileb://auto_tagging.zip
+
+
+Compress-Archive -Path log_rotation.py -DestinationPath log_rotation.zip
+
+aws lambda create-function `
+  --function-name log_rotation `
+  --runtime python3.9 `
+  --role arn:aws:iam::<416472253394>:role/LambdaExecutionRole `
+  --handler log_rotation.lambda_handler `
+  --zip-file fileb://log_rotation.zip

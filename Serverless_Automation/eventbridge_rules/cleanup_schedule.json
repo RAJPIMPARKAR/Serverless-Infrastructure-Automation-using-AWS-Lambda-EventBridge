@@ -1,0 +1,5 @@
+{
+  "Name": "CleanupSchedule",
+  "ScheduleExpression": "cron(30 0 * * ? *)",
+  "State": "ENABLED"
+}

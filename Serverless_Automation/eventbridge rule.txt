@@ -1,0 +1,11 @@
+Backup Rule
+aws events put-rule --cli-input-json file://eventbridge_rules/backup_schedule.json
+
+Cleanup Rule
+aws events put-rule --cli-input-json file://eventbridge_rules/cleanup_schedule.json
+
+Tagging Rule
+aws events put-rule --cli-input-json file://eventbridge_rules/tagging_schedule.json
+
+Log Rotation Rule
+aws events put-rule --cli-input-json file://eventbridge_rules/log_rotation_schedule.json

@@ -1,0 +1,5 @@
+{
+  "Name": "TaggingSchedule",
+  "ScheduleExpression": "cron(0 12 * * ? *)",
+  "State": "ENABLED"
+}

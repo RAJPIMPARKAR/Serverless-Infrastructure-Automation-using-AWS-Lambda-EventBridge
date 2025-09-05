@@ -1,0 +1,32 @@
+Backup Function
+aws lambda invoke --function-name backup_ec2 output.json
+
+Cleanup Function
+aws lambda invoke --function-name cleanup_snapshots output.json
+
+Auto Tagging
+aws lambda invoke --function-name auto_tagging output.json
+
+Log Rotation
+aws lambda invoke --function-name log_rotation output.json
+
+Removal of tagging
+aws ec2 delete-tags --resources i-0399012860c5e850e --tags Key=Environment,Value=Dev
+
+
+aws iam attach-role-policy --role-name LambdaExecutionRole --policy-arn arn:aws:iam::aws:policy/AmazonEC2FullAccess
+aws iam attach-role-policy --role-name LambdaExecutionRole --policy-arn arn:aws:iam::aws:policy/AmazonS3FullAccess
+aws iam attach-role-policy --role-name LambdaExecutionRole --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+
+
+
+
+
+
+
+checking log
+aws logs get-log-events \
+  --log-group-name /aws/lambda/backup_ec2 
+  --log-stream-name <latest-stream> \
+  --limit 20

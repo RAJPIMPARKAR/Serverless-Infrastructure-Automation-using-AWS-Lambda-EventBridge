@@ -1,0 +1,5 @@
+{
+  "Name": "BackupSchedule",
+  "ScheduleExpression": "cron(0 0 * * ? *)",
+  "State": "ENABLED"
+}
